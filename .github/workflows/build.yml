@@ -31,6 +31,6 @@ jobs:
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ContinuousLoadAmmo-SPT5
+          name: ContinuousLoadAmmo-SPT5-unofficial
           path: Dist/*.zip
           if-no-files-found: error
