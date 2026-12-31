@@ -1,0 +1,36 @@
+name: Build
+
+on:
+  push:
+    branches: [dev-spt5.0]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      # Directory.Build.targets also copies into an SPT folder and two Fika folders.
+      # Send the first to a temp folder and leave the Fika paths empty, which skips them.
+      - name: Build
+        run: dotnet build ContinuousLoadAmmo.slnx -c Release "-p:SPTPath=$env:RUNNER_TEMP/spt/" "-p:FikaHeadPath=" "-p:FikaClientPath="
+
+      - name: Resolved packages
+        run: dotnet list ContinuousLoadAmmo/ContinuousLoadAmmo.csproj package
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ContinuousLoadAmmo-SPT5
+          path: Dist/*.zip
+          if-no-files-found: error

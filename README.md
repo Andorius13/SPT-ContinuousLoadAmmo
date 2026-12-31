@@ -1,4 +1,7 @@
 # Continuous Load Ammo
+
+> **Unofficial build.** This is a fork of [ozen-m/SPT-ContinuousLoadAmmo](https://github.com/ozen-m/SPT-ContinuousLoadAmmo) by ozen, GPL-3.0.
+> Changed on 2026-12-31 from the `dev-spt5.0` branch: two fixes by gaogao-gao ([#5](https://github.com/ozen-m/SPT-ContinuousLoadAmmo/pull/5), [#6](https://github.com/ozen-m/SPT-ContinuousLoadAmmo/pull/6)), packages pinned to SPT 5.0.1, and a GitHub Actions build. Not supported by the original author.
 You can now continuously load and unload ammo while outside your inventory!
 
 **Continuous Load Ammo** introduces the ability to load or unload your magazine outside your inventory. Gone are the days of staring at the inventory screen while topping up!
